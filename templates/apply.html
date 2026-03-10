@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}申請者入力{% endblock %}
+{% block content %}
+<body>
+  <h1>申請者入力</h1>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="/apply">
+   <div>
+    <div>所属支社：{{ current_user.branch }}</div>
+  </div>
+    <div>
+      <label>所属支社長：<input name="branch_manager" required></label>
+    </div>
+    <div>
+      <label>セミナー登壇者氏名（申請者）：<input name="speaker" required></label>
+    </div>
+
+    <div>
+      <label>セミナー開催日（複数可）：</label><br>
+      <input type="date" name="dates" required>
+      <input type="date" name="dates">
+      <input type="date" name="dates">
+      <p style="color:#666;">※まずは最大3件（後で「追加ボタン」で増やせます）</p>
+    </div>
+
+    <div>
+      <label>セミナー開催場所（会場名またはオンライン）：<input name="location" required></label>
+    </div>
+
+    <div>
+      <label>参加者人数（おおよそ）：<input type="number" name="participants" min="1" required></label>
+    </div>
+
+    <div>
+      <label>開催分類：
+        <select name="category" required>
+          <option value="">選択してください</option>
+          <option>自社主催</option>
+          <option>共催</option>
+          <option>外部主催（登壇）</option>
+          <option>社内向け</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label>主催者名（企業名）：<input name="organizer" required></label>
+    </div>
+
+    <button type="submit">次へ（資料チェックへ）</button>
+  </form>
+
+  <p><a href="/guideline">ガイドラインへ戻る</a></p>
+</body>
+{% endblock %}
+
+

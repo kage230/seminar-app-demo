@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}新規アカウント作成{% endblock %}
+{% block content %}
+<body>
+  <h1>新規アカウント作成</h1>
+
+  <p>
+    ログイン中：{{ user.username }}（{{ user.role }}{% if user.branch %} / {{ user.branch }}{% endif %}）
+    / <a href="/dashboard">ダッシュボードへ戻る</a>
+  </p>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+  <form method="post">
+    <div>
+      <label>ユーザーID（ログインID）：
+        <input name="username" required>
+      </label>
+    </div>
+
+    <div>
+      <label>パスワード：
+        <input name="password" type="password" required>
+      </label>
+    </div>
+
+    <div>
+      <label>権限：
+        <select name="role">
+          <option value="LC">LC</option>
+          <option value="CLERK">支社事務クラーク</option>
+          <option value="BOSS">支社長</option>
+          {% if user.role == "HQ" %}
+            <option value="HQ">本社運営</option>
+          {% endif %}
+        </select>
+      </label>
+    </div>
+
+    {% if user.role == "HQ" %}
+      <div>
+        <label>支社：
+          <select name="branch">
+            <option value="">（HQは未選択でもOK）</option>
+            {% for b in branches %}
+              <option value="{{ b }}">{{ b }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+    {% else %}
+      <p style="color:#666;">※支社長が作成する場合、支社は自支社に固定されます。</p>
+    {% endif %}
+
+    <button type="submit">作成</button>
+  </form>
+</body>
+{% endblock %}

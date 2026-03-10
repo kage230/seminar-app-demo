@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+ダッシュボード
+{% endblock %}
+
+{% block content %}
+
+<h1>ダッシュボード</h1>
+
+<h2>メニュー</h2>
+
+{% set role = (user.role|string)|trim|upper %}
+
+<div class="menu">
+  {% if role == "LC" %}
+    <a class="btn btn-primary" href="{{ url_for('guideline') }}">新規申請</a>
+    <a class="btn" href="{{ url_for('lc_list') }}">申請一覧（自分）</a>
+
+  {% elif role in ["BOSS","CLERK"] %}
+    <a class="btn btn-primary" href="{{ url_for('boss_list') }}">申請一覧（自支社）</a>
+
+  {% elif role == "HQ" %}
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">申請一覧（全件）</a>
+    <a class="btn" href="{{ url_for('signup') }}">新規アカウント作成</a>
+
+  {% else %}
+    <span class="muted">メニューがありません（role={{ user.role }}）</span>
+  {% endif %}
+</div>
+
+<h2>申請一覧</h2>
+
+<table>
+<tr>
+<th>ID</th>
+<th>作成日時</th>
+<th>支社</th>
+<th>申請者</th>
+<th>開催日</th>
+<th>主催者</th>
+<th>状態</th>
+<th>操作</th>
+</tr>
+
+{% for r in rows %}
+
+<tr>
+<td>{{ r.id }}</td>
+<td>{{ r.created_at }}</td>
+<td>{{ r.branch }}</td>
+<td>{{ r.speaker }}</td>
+<td>{{ r.dates }}</td>
+<td>{{ r.organizer }}</td>
+
+<td>
+{% if r.approved == 1 %}
+承認済
+{% elif r.rejected == 1 %}
+差戻
+{% else %}
+承認待ち
+{% endif %}
+</td>
+
+<td>
+<a class="btn"
+href="{{ url_for('boss_check', app_id=r.id) }}">
+確認
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

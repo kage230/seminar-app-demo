@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}セミナー管理アプリ{% endblock %}</title>
+
+  <style>
+    :root{
+      --font: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN","Yu Gothic",Arial,sans-serif;
+      --border:#d0d7de;
+      --text:#111;
+      --muted:#666;
+      --bg:#f6f8fa;
+      --card:#fff;
+      --primary:#0969da;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    /* レイアウト */
+    .page{
+      min-height:100%;
+      padding:22px;
+      box-sizing:border-box;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      max-width:1100px;
+      margin:0 auto 14px;
+    }
+
+    .userbox{
+      font-size:14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#fff;
+      box-shadow:0 2px 6px rgba(0,0,0,0.06);
+      font-size:13px;
+    }
+
+    .logout{
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:600;
+    }
+    .logout:hover{ text-decoration:underline; }
+
+    .logo{
+      height:52px;
+      width:auto;
+      object-fit:contain;
+      opacity:0.95;
+    }
+
+    .card{
+      max-width:1100px;
+      margin:0 auto;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.06);
+      padding:18px;
+      box-sizing:border-box;
+    }
+
+    /* 汎用UI */
+    h1{ margin:0 0 14px; font-size:28px; letter-spacing:0.02em; }
+    h2{ margin:18px 0 10px; font-size:18px; }
+
+    .muted{ color:var(--muted); }
+
+    .menu{ display:flex; gap:10px; flex-wrap:wrap; }
+
+    .btn{
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:#fff;
+      text-decoration:none;
+      color:#111;
+      font-size:14px;
+      font-weight:600;
+    }
+    .btn:hover{ filter:brightness(0.98); }
+
+    .btn-primary{
+      border-color:var(--primary);
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .table-wrap{
+      overflow-x:auto;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:820px;
+    }
+
+    th,td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--border);
+      font-size:14px;
+      text-align:left;
+      vertical-align:top;
+      white-space:nowrap;
+    }
+
+    th{ background:#f3f5f7; font-weight:700; }
+    tr:hover td{ background:#fafbfc; }
+
+    .status{
+      display:inline-block;
+      padding:3px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .status-approved{ background:#e6f4ea; border-color:#b7e1c1; color:#137333; }
+    .status-wait{ background:#e8f0fe; border-color:#c6dafc; color:#174ea6; }
+    .status-reject{ background:#fdecea; border-color:#f5c2c0; color:#a50e0e; }
+
+    hr{ border:none; border-top:1px solid var(--border); margin:16px 0; }
+
+    @media (max-width:640px){
+      h1{ font-size:24px; }
+      .card{ padding:14px; }
+      .logo{ height:30px; }
+      table{ min-width:760px; }
+    }
+  </style>
+
+  {% block head_extra %}{% endblock %}
+</head>
+
+<body>
+  {% set show_header = show_header if show_header is defined else True %}
+
+  <div class="page">
+    {% if show_header %}
+      <div class="topbar">
+        <div class="userbox">
+          {% if user %}
+            <span class="badge">ログイン中：{{ user["username"] }}（{{ user["role"] }}）</span>
+            <a class="logout" href="{{ url_for('logout') }}">ログアウト</a>
+          {% endif %}
+        </div>
+        <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="会社ロゴ">
+      </div>
+    {% endif %}
+
+    <div class="card">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

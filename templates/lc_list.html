@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>LC：申請一覧</title>
+</head>
+<body>
+  <h1>LC：申請一覧</h1>
+
+  {% if rows|length == 0 %}
+    <p>申請がまだありません。</p>
+  {% else %}
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>ID</th>
+        <th>作成日時</th>
+        <th>支社</th>
+        <th>申請者</th>
+        <th>開催日</th>
+        <th>主催者</th>
+        <th>資料</th>
+        <th>状態</th>
+        <th>差戻し理由</th>
+        <th>操作</th>
+      </tr>
+
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.created_at }}</td>
+        <td>{{ r.branch }}</td>
+        <td>{{ r.speaker }}</td>
+        <td>{{ r.dates }}</td>
+        <td>{{ r.organizer }}</td>
+        <td>{{ "有" if r.material_filename else "無" }}</td>
+
+        <td>
+          {% if r.approved == 1 %}
+            承認済み
+          {% elif r.rejected == 1 %}
+            差戻し
+          {% elif r.lc_checked == 1 %}
+            承認待ち（支社長確認中）
+          {% else %}
+            下書き／未提出
+          {% endif %}
+        </td>
+
+        <td>
+          {% if r.rejected == 1 and r.boss_comment %}
+            {{ r.boss_comment }}
+          {% else %}
+            -
+          {% endif %}
+        </td>
+
+        <td>
+          {% if r.rejected == 1 %}
+            <a href="{{ url_for('checklist', app_id=r.id) }}">再提出（チェックへ）</a>
+          {% elif r.lc_checked == 0 %}
+            <a href="{{ url_for('upload', app_id=r.id) }}">続きから（アップロードへ）</a>
+          {% else %}
+            <a href="{{ url_for('apply_done', app_id=r.id) }}">詳細</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  <hr>
+  <p><a href="/apply">新規申請を作成</a></p>
+  <p><a href="/">ログインへ戻る</a></p>
+</body>
+</html>

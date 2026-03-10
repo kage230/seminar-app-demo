@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>申請完了</title>
+</head>
+<body>
+  <h1>申請完了（承認待ち）</h1>
+
+  <p>申請を受付しました。支社長の承認をお待ちください。</p>
+
+  <h2>申請内容（控え）</h2>
+  <ul>
+    <li>申請ID：{{ app.id }}</li>
+    <li>作成日時：{{ app.created_at }}</li>
+    <li>所属支社：{{ app.branch }}</li>
+    <li>所属支社長：{{ app.branch_manager }}</li>
+    <li>登壇者：{{ app.speaker }}</li>
+    <li>開催日：{{ app.dates }}</li>
+    <li>場所：{{ app.location }}</li>
+    <li>人数：{{ app.participants }}</li>
+    <li>分類：{{ app.category }}</li>
+    <li>主催者：{{ app.organizer }}</li>
+    <li>資料：{{ app.material_filename }}</li>
+  </ul>
+
+  <p style="color:#666;">※支社長が申請を確認し、承認または差戻しを行います。</p>
+  <p><a href="{{ url_for('lc_list') }}">LC申請一覧へ</a></p>
+  <<p><a href="{{ url_for('login') }}">ログインへ戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ログイン</title>
+  <style>
+    :root {
+      --font: "Meiryo", "メイリオ", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+      --border: #d0d7de;
+      --text: #111;
+      --muted: #666;
+      --bg: #f6f8fa;
+      --card: #fff;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* 画面の縦横中央 */
+    .page {
+      min-height: 100%;
+      display: flex;
+      align-items: center;   /* 縦中央 */
+      justify-content: center; /* 横中央 */
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 28px 22px;
+      box-sizing: border-box;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+
+    .logo {
+      height: 52px; /* 好きな大きさに調整 */
+      width: auto;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .error {
+      margin: 10px 0 14px;
+      padding: 10px 12px;
+      border: 1px solid #ffb4b4;
+      background: #fff3f3;
+      color: #b00020;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 8px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #0969da;
+      background: #0969da;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(0.95); }
+
+    hr {
+      margin: 18px 0 12px;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="title-row">
+        <!-- ロゴ：staticフォルダに logo.png を置く -->
+        <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="会社ロゴ">
+        <h1>セミナー管理アプリ</h1>
+      </div>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post">
+        <div class="field">
+          <label for="user_id">ID</label>
+          <input id="user_id" name="user_id" required autocomplete="username">
+        </div>
+
+        <div class="field">
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit">ログイン</button>
+      </form>
+
+      <hr>
+
+      <p class="note">
+        ※新規アカウント作成は「マネージャー権限」でログイン後に行えます。
+      </p>
+    </div>
+  </div>
+</body>
+</html>

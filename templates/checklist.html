@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>④ セミナー資料チェック</title>
+</head>
+<body>
+   <h2>※LC資料チェック※</h2>
+
+<form method="post">
+  <input type="hidden" name="app_id" value="{{ app_id }}">
+　<p><b>使用するセミナー資料（付随書類含）が下記項目に抵触がないかチェックしてください</b></p>
+  <p><b>「使用可能セミナー資料（下記リンク先参照）」を使用する場合はチェック不要です</b></p>
+
+  {% if error %}
+      <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+{% if rejected == 1 and boss_comment %}
+  <div style="border:1px solid #f00; padding:10px; margin:10px 0; color:#c00;">
+    <b>【差戻し】支社長コメント：</b><br>
+    {{ boss_comment }}
+  </div>
+{% endif %}
+
+  <label><input type="checkbox" name="checks" value="1"> ① 保険商品名およびペットネームならびに商品説明が記載されていない</label><br>
+  <label><input type="checkbox" name="checks" value="2"> ② 保険料が記載されていない</label><br>
+  <label><input type="checkbox" name="checks" value="3"> ③ 税制を記載する際は、いつ時点のものであるか記載がある。かつ最新の制度が記載されている。</label><br>
+  <label><input type="checkbox" name="checks" value="4"> ④ 統計データを引用する場合は、出典先と調査年度（発表年度）の記載がある。かつ最新のデータを使用している。</label><br>
+  <label><input type="checkbox" name="checks" value="5"> ⑤ 税制や社会保障制度に対して否定的な見解を記載していない。</label><br>
+  <label><input type="checkbox" name="checks" value="6"> ⑥ 著作物からの引用に際しては、引用元を明記し正確に引用している。 かつ使用可能である事の確認が取れている。</label><br>
+  <label><input type="checkbox" name="checks" value="7"> ⑦ イラスト・カット等を使用する場合は著作権を侵害していない。</label><br>
+  <label><input type="checkbox" name="checks" value="8"> ⑧ 不確定なことに対して断定的な表現をしていない。また事実に反することは記載していない。</label><br>
+  <label><input type="checkbox" name="checks" value="9"> ⑨ 不適切な表現、過度に不安を煽りたてる表現をしていない。可能な限り肯定的な表現⇒NG表現の例示を参照</label><br>
+  <label><input type="checkbox" name="checks" value="10"> ⑩ 保険会社のパンフレットや保険会社が作成した資料を使用していない。</label><br>
+  <label><input type="checkbox" name="checks" value="11"> ⑪ 個人情報を取得する際は、その使途について記載している。</label><br>
+  <label><input type="checkbox" name="checks" value="12"> ⑫ 内容に明らかな誤りがないことを確認済み　例）老齢基礎年金の受給開始年齢は「50歳である」など内容に明らかな誤りがない</label><br><br>
+
+  <button type="submit">チェック完了 → 支社長確認へ</button>
+</form>
+
+
+</body>
+</html>

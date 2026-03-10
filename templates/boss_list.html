@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>支社長：申請一覧</title>
+</head>
+<body>
+  <h1>支社長：申請一覧（LCチェック済・未承認）</h1>
+
+  {% if rows|length == 0 %}
+    <p>対象の申請がありません。</p>
+  {% else %}
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>ID</th>
+        <th>作成日時</th>
+        <th>支社</th>
+        <th>申請者</th>
+        <th>開催日</th>
+        <th>主催者</th>
+        <th>資料</th>
+        <th>操作</th>
+      </tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.created_at }}</td>
+        <td>{{ r.branch }}</td>
+        <td>{{ r.speaker }}</td>
+        <td>{{ r.dates }}</td>
+        <td>{{ r.organizer }}</td>
+        <td>{{ "有" if r.material_filename else "無" }}</td>
+        <td><a href="{{ url_for('boss_check', app_id=r.id) }}">確認する</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+　<p>件数: {{ debug_count }}</p>
+  <p><a href="/">ログインへ戻る</a></p>
+</body>
+</html>

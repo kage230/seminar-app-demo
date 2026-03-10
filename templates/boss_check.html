@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>支社長確認</title>
+</head>
+<body>
+  <h1>⑥ 支社長確認</h1>
+
+  {% if message %}
+    <p style="color:green;">{{ message }}</p>
+  {% endif %}
+
+  <h2>申請内容</h2>
+  <ul>
+    <li>申請ID：{{ app.id }}</li>
+    <li>作成日時：{{ app.created_at }}</li>
+    <li>所属支社：{{ app.branch }}</li>
+    <li>所属支社長：{{ app.branch_manager }}</li>
+    <li>登壇者(LC)：{{ app.speaker }}</li>
+    <li>開催日：{{ app.dates }}</li>
+    <li>場所：{{ app.location }}</li>
+    <li>人数：{{ app.participants }}</li>
+    <li>分類：{{ app.category }}</li>
+    <li>主催者：{{ app.organizer }}</li>
+    <li>資料ファイル名：{{ app.material_filename }}</li>
+    <li>LCチェック：{{ "済" if app.lc_checked == 1 else "未" }}</li>
+    <li>LCチェック日時：{{ app.lc_checked_at }}</li>
+  </ul>
+
+  <hr>
+
+  <h2>資料</h2>
+  {% if app.material_filename %}
+    <p>
+      <a href="{{ url_for('materials', app_id=app['id']) }}" target="_blank">資料を開く</a>
+      （別タブで開きます）
+    </p>
+  {% else %}
+    <p style="color:red;">資料未アップロード</p>
+  {% endif %}
+
+  <hr>
+
+  <h2>※支社長 資料チェック※</h2>
+  <p>支社長チェック：{{ "済" if app.boss_checked == 1 else "未" }}</p>
+  <p>支社長チェック日時：{{ app.boss_checked_at }}</p>
+
+  <!-- 支社長チェック保存 -->
+  <form method="post" action="{{ url_for('boss_check', app_id=app.id) }}">
+    <input type="hidden" name="app_id" value="{{ app.id }}">
+    <input type="hidden" name="action" value="save_checks">
+
+    <ol>
+     {% for item in check_items %}
+  <div>
+    <label>
+      <input type="checkbox" name="boss_checks" value="{{ loop.index }}">
+      {{ loop.index }}. {{ item }}
+    </label>
+  </div>
+{% endfor %}
+    </ol>
+
+    <button type="submit">支社長チェック保存（完了）</button>
+  </form>
+
+  <hr>
+
+  <h2>最終判断</h2>
+
+  <p>
+    承認：{{ "済" if app.approved == 1 else "未" }}
+    {% if app.approved_at %}（{{ app.approved_at }}）{% endif %}
+  </p>
+  <p>
+    差戻し：{{ "済" if app.rejected == 1 else "未" }}
+    {% if app.rejected_at %}（{{ app.rejected_at }}）{% endif %}
+  </p>
+  {% if app.boss_comment %}
+    <p>差戻し理由：{{ app.boss_comment }}</p>
+  {% endif %}
+
+  <!-- 承認 -->
+  <form method="post" action="{{ url_for('boss_check', app_id=app.id) }}">
+    <input type="hidden" name="app_id" value="{{ app.id }}">
+    <input type="hidden" name="action" value="approve">
+    <button type="submit">承認</button>
+  </form>
+
+  <br>
+
+  <!-- 差戻し -->
+  <form method="post" action="{{ url_for('boss_check', app_id=app.id) }}">
+    <input type="hidden" name="app_id" value="{{ app.id }}">
+    <input type="hidden" name="action" value="reject">
+
+    <label>差戻し理由（必須）</label><br>
+    <textarea name="boss_comment" rows="4" cols="60" required></textarea><br><br>
+
+    <button type="submit">差戻し</button>
+  </form>
+
+</body>
+</html>
